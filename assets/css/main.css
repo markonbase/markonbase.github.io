@@ -27,3 +27,30 @@
 #selected-work .selected-description{font:400 .89rem/1.55 var(--body);color:var(--muted);max-width:52ch}
 .all-work-link{display:inline-block;margin-top:12px;font-size:.8rem}
 @media(max-width:760px){#selected-work .selected-description{font-size:.82rem;line-height:1.5}}
+
+/* Polished article and navigation hierarchy. */
+.nav-section a[aria-current=location]{border-left-color:var(--link);font-weight:700;background:#e3e7dc;color:var(--link)}
+.page-index .brand{margin-bottom:30px}
+.quiet-footer{border-top:1px solid var(--border);margin-top:24px;padding:16px 0 28px;font-size:.75rem;color:var(--muted)}
+.quiet-footer p{margin:0}
+.minimal-index .quiet-footer{max-width:var(--index-width)}
+.minimal-index .index-section:last-of-type{margin-bottom:0}
+.minimal-index .index-section:last-of-type .teaser-list li:last-child{border-bottom:0}
+.story-hero-grid.text-only{grid-template-columns:minmax(0,1fr);max-width:720px}
+.hybrid .case-section,.hybrid .tech-section{padding:32px 0!important}
+.hybrid .case-section:first-of-type,.hybrid .tech-section.hero{padding-top:8px!important}
+.hybrid .case-section:last-of-type,.hybrid .tech-section:last-of-type{border-bottom:0}
+.hybrid .story-section-head,.hybrid .section-head{margin-bottom:20px}
+.hybrid .story-section-head h2,.hybrid .section-head h2,.hybrid .poster-context h2{font-size:clamp(1.45rem,2.3vw,1.9rem);line-height:1.2;margin-bottom:10px}
+.hybrid .story-section-head p,.hybrid .section-head p{color:var(--text);line-height:1.65;font-size:.95rem}
+.hybrid .article-contents{margin:0;border-bottom:1px solid var(--border);padding:14px 0;color:var(--muted);max-width:100%}
+.article-contents summary{cursor:pointer;font-size:.86rem;font-weight:600;width:fit-content;color:var(--link)}
+.article-contents summary:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.article-contents .contents-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:0;padding:12px 0 0;gap:9px 20px;font-size:.83rem}
+.poster-download{margin:18px 0 0;font-size:.9rem;font-weight:600}
+.hybrid .poster-head h1{font-size:clamp(2rem,3.5vw,3rem);line-height:1.12;max-width:25ch}
+.hybrid .poster-plate{padding:6px;margin-top:24px}
+.hybrid .poster-context{max-width:72ch}
+@media(max-width:760px){.page-index .brand{margin-bottom:0}.site-header nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hybrid .case-section,.hybrid .tech-section{padding:25px 0!important}.article-contents .contents-nav{grid-template-columns:1fr}.quiet-footer{margin-top:20px}.hybrid .poster-head h1{font-size:2rem}}
+.technical-entry{margin:15px 0 0;font-size:.87rem;font-weight:600}
+.sidebar-links a{padding-block:5px}

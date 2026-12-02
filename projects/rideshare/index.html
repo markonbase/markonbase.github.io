@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Rideshare Demand Forecasting — Mark Hernandez</title><link href="../../assets/css/rideshare.css" rel="stylesheet"/><link href="../../assets/css/prototype.css" rel="stylesheet"/><link href="../../assets/css/main.css" rel="stylesheet"/></head><body class="hybrid page-rideshare"><a class="skip" href="#content">Skip to content</a><div class="shell"><aside class="site-header" id="sidebar"><a class="brand" href="../../index.html"><img alt="" height="36" src="../../assets/images/branding/logo.png" width="55"/><span>Mark<br/> Hernandez</span></a><p class="sidebar-role">PhD student<br/>Computer Science</p><button aria-controls="nav-panel" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button><div id="nav-panel"><nav aria-label="Main navigation"><div class="nav-section"><a href="../../index.html">Home</a><a href="../../projects.html">Research &amp; projects</a><a href="../../presentations.html">Presentations</a><a href="../../index.html#contact">Contact</a></div><div class="nav-section"><p class="nav-group">Project index</p><a aria-current="page" href="index.html">Rideshare forecasting</a><a href="technical.html">Technical walkthrough</a><a href="../baseball/index.html">Baseball win probability</a></div></nav><div class="sidebar-links"><a href="https://github.com/markonbase">GitHub ↗</a><a href="mailto:markherna05@gmail.com">Email ↗</a></div></div><p class="sidebar-foot">Transportation<br/>Mathematics<br/>Computing</p></aside><main class="content" id="content">
-<a class="back-link" href="../../projects.html">← Back to Projects</a>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Rideshare Demand Forecasting — Mark Hernandez</title><link href="../../assets/css/rideshare.css" rel="stylesheet"/><link href="../../assets/css/prototype.css" rel="stylesheet"/><link href="../../assets/css/main.css" rel="stylesheet"/><link href="../../assets/images/branding/logo.png" rel="icon" type="image/png"/></head><body class="hybrid page-rideshare"><a class="skip" href="#content">Skip to content</a><div class="shell"><aside class="site-header" id="sidebar"><a aria-label="Mark Hernandez — Home" class="brand" href="../../index.html"><img alt="" height="36" src="../../assets/images/branding/logo.png" width="55"/><span>Mark<br/> Hernandez</span></a><p class="sidebar-role">PhD student<br/>Computer Science</p><button aria-controls="nav-panel" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button><div id="nav-panel"><nav aria-label="Main navigation"><div class="nav-section"><a href="../../index.html">Home</a><a href="../../projects.html">Research &amp; projects</a><a href="../../presentations.html">Presentations</a></div><div class="nav-section"><p class="nav-group">Project index</p><a aria-current="page" href="index.html">Rideshare forecasting</a><a href="../baseball/index.html">Baseball win probability</a></div></nav><div aria-label="Contact links" class="sidebar-links" id="contact"><a href="https://github.com/markonbase">GitHub</a><a href="mailto:markherna05@gmail.com">Email</a></div></div></aside><main class="content" id="content">
 <section aria-labelledby="project-title" class="case-section surface story-hero" id="part-1">
 <div aria-label="Project categories" class="story-meta">Transportation · Rideshare · Chicago</div>
 <div class="story-hero-grid">
 <div>
-<h1 id="project-title">Rideshare Demand Forecasting</h1><p class="project-question">Where will people need rides next?</p>
+<h1 id="project-title">Rideshare Demand Forecasting</h1>
 <p class="hero-lead">
             I explored whether recent pickup activity and information about different parts of Chicago
             could help forecast rideshare demand up to two hours into the future.
-          </p>
+          </p><p class="technical-entry" id="part-7"><a href="technical.html" id="rideshare-resources">Read the technical walkthrough →</a></p>
 </div>
 <div class="story-hero-visual">
 <img alt="Chicago rideshare demand visualization" class="story-hero-image" decoding="async" loading="lazy" src="../../assets/images/rideshare/rideshare-hero.png"/>
@@ -22,12 +21,11 @@
 </div>
 </div>
 </div>
-</section><nav aria-label="On this page" class="contents-nav"><span>On this page</span><a href="#part-2">01 · Why it matters</a><a href="#part-3">02 · How it worked</a><a href="#part-4">03 · The data</a><a href="#part-5">04 · What I found</a><a href="#part-6">05 · Looking back</a><a href="#part-7">Project resources</a></nav>
+</section>
 <section aria-labelledby="rideshare-problem" class="case-section" id="part-2">
 <div class="story-section-head">
-<p class="story-kicker">01 · Why it matters</p>
-<h2 id="rideshare-problem">Demand moves around a city throughout the day.</h2>
-<p>
+<h2 id="rideshare-problem">Motivation</h2>
+<p>Demand moves around a city throughout the day. 
           A busy area now may be quiet an hour later. Knowing where demand is likely to move gives
           rideshare operators more time to position vehicles and can reduce unnecessary waiting and idling.
         </p>
@@ -51,9 +49,8 @@
 </section>
 <section aria-labelledby="rideshare-how" class="case-section" id="part-3">
 <div class="story-section-head">
-<p class="story-kicker">02 · How it worked</p>
-<h2 id="rideshare-how">Instead of treating Chicago as one number, I looked at the city area by area.</h2>
-<p>
+<h2 id="rideshare-how">Forecasting approach</h2>
+<p>Instead of treating Chicago as one number, I looked at the city area by area. 
           Each census tract represented one part of Chicago. The project used recent pickup activity
           together with a small amount of context about how those areas relate to one another.
         </p>
@@ -86,8 +83,7 @@
 </section>
 <section aria-labelledby="rideshare-data" class="case-section" id="part-4">
 <div class="story-section-head">
-<p class="story-kicker">03 · The data</p>
-<h2 id="rideshare-data">Real rideshare trips became a timeline of pickup activity across Chicago.</h2>
+<h2 id="rideshare-data">Data</h2>
 <p>
           Trip records came from the Chicago Data Portal and were grouped by area and 15-minute interval.
           Public Census data provided the additional information describing different parts of the city.
@@ -101,9 +97,8 @@
 </section>
 <section aria-labelledby="rideshare-result" class="case-section" id="part-5">
 <div class="story-section-head">
-<p class="story-kicker">04 · What I found</p>
-<h2 id="rideshare-result">Adding more context about the city helped the longer-range forecasts hold up better.</h2>
-<p>
+<h2 id="rideshare-result">Results</h2>
+<p>Adding more context about the city helped the longer-range forecasts hold up better. 
           I compared several versions of the forecasting approach on a separate period of Chicago rideshare data.
           The strongest version performed best at each future checkpoint in the two-hour forecast.
         </p>
@@ -123,9 +118,8 @@
 </section>
 <section aria-labelledby="rideshare-reflection" class="case-section" id="part-6">
 <div class="story-section-head">
-<p class="story-kicker">05 · Looking back</p>
-<h2 id="rideshare-reflection">The main lesson was simple: places in a city do not behave independently.</h2>
-<p>
+<h2 id="rideshare-reflection">Reflection</h2>
+<p>The main lesson was simple: places in a city do not behave independently. 
           Looking beyond one location's recent history gave the forecasting system a better picture of what was happening across Chicago.
           If I continued the project, I would focus on extending the dataset and testing the idea at larger scales.
         </p>
@@ -136,17 +130,6 @@
 <div class="story-future-row"><strong>Real-world use</strong><span>Study how forecasts could support vehicle positioning and planning.</span></div>
 </div>
 </section>
-<section aria-labelledby="rideshare-resources" class="case-section" id="part-7">
-<div class="story-section-head">
-<p class="story-kicker">Project resources</p>
-<h2 id="rideshare-resources">Want the technical version?</h2>
-<p>
-          This page focuses on the idea and what I learned. The technical walkthrough explains the graph representation, model design, experiment setup, and results in more detail.
-        </p>
-</div>
-<div class="story-links">
-<a href="technical.html">Open the technical walkthrough →</a>
-<a href="../../projects.html">Back to all projects →</a>
-</div>
-</section>
-<footer class="site-footer" id="contact"><div><strong>Mark Hernandez</strong><p>PhD student · Computer Science</p></div><div><a href="mailto:markherna05@gmail.com">markherna05@gmail.com</a><br/><a href="https://github.com/markonbase">GitHub</a></div><p class="copyright">© <span data-year="">2026</span> Mark Hernandez</p></footer></main></div><script defer="True" src="../../assets/js/main.js"></script></body></html>
+
+<footer class="quiet-footer"><p>© <span data-year="">2026</span> Mark Hernandez</p></footer></main></div><script defer="True" src="../../assets/js/main.js"></script></body></html>
+

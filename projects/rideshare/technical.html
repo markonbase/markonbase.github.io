@@ -1,23 +1,15 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Technical Walkthrough — Mark Hernandez</title><link href="../../assets/css/rideshare-technical.css" rel="stylesheet"/><link href="../../assets/css/prototype.css" rel="stylesheet"/><link href="../../assets/css/main.css" rel="stylesheet"/><script src="../../assets/js/mathjax-config.js"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body class="hybrid page-technical"><a class="skip" href="#content">Skip to content</a><div class="shell"><aside class="site-header" id="sidebar"><a class="brand" href="../../index.html"><img alt="" height="36" src="../../assets/images/branding/logo.png" width="55"/><span>Mark<br/> Hernandez</span></a><p class="sidebar-role">PhD student<br/>Computer Science</p><button aria-controls="nav-panel" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button><div id="nav-panel"><nav aria-label="Main navigation"><div class="nav-section"><a href="../../index.html">Home</a><a href="../../projects.html">Research &amp; projects</a><a href="../../presentations.html">Presentations</a><a href="../../index.html#contact">Contact</a></div><div class="nav-section"><p class="nav-group">Project index</p><a href="index.html">Rideshare forecasting</a><a aria-current="page" href="technical.html">Technical walkthrough</a><a href="../baseball/index.html">Baseball win probability</a></div></nav><div class="sidebar-links"><a href="https://github.com/markonbase">GitHub ↗</a><a href="mailto:markherna05@gmail.com">Email ↗</a></div></div><p class="sidebar-foot">Transportation<br/>Mathematics<br/>Computing</p></aside><main class="content" id="content">
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Technical Walkthrough — Mark Hernandez</title><link href="../../assets/css/rideshare-technical.css" rel="stylesheet"/><link href="../../assets/css/prototype.css" rel="stylesheet"/><link href="../../assets/css/main.css" rel="stylesheet"/><script src="../../assets/js/mathjax-config.js"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><link href="../../assets/images/branding/logo.png" rel="icon" type="image/png"/></head><body class="hybrid page-technical"><a class="skip" href="#content">Skip to content</a><div class="shell"><aside class="site-header" id="sidebar"><a aria-label="Mark Hernandez — Home" class="brand" href="../../index.html"><img alt="" height="36" src="../../assets/images/branding/logo.png" width="55"/><span>Mark<br/> Hernandez</span></a><p class="sidebar-role">PhD student<br/>Computer Science</p><button aria-controls="nav-panel" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button><div id="nav-panel"><nav aria-label="Main navigation"><div class="nav-section"><a href="../../index.html">Home</a><a href="../../projects.html">Research &amp; projects</a><a href="../../presentations.html">Presentations</a></div><div class="nav-section"><p class="nav-group">Project index</p><a aria-current="location" href="index.html">Rideshare forecasting</a><a href="../baseball/index.html">Baseball win probability</a></div></nav><div aria-label="Contact links" class="sidebar-links" id="contact"><a href="https://github.com/markonbase">GitHub</a><a href="mailto:markherna05@gmail.com">Email</a></div></div></aside><main class="content" id="content">
 <a class="back-link" href="index.html">← Back to project overview</a>
 <section class="tech-section hero" id="part-1">
-<p class="eyebrow">Technical Walkthrough</p>
-<h1>How the rideshare forecasting model was built.</h1>
-<p class="lead">
-        This page goes one level deeper than the project overview: how Chicago was represented as a graph,
-        how information moved through the model, which variants were tested, and how the final approach was evaluated.
-      </p>
-<div class="hero-links">
-<a href="#formulation">Start with the formulation ↓</a>
-</div>
-</section><nav aria-label="On this page" class="contents-nav"><span>On this page</span><a href="#formulation">01 · Problem formulation</a><a href="#part-3">02 · Graph convolution</a><a href="#part-4">03 · Richer network information</a><a href="#part-5">04 · Proposed model variants</a><a href="#part-6">05 · Sequence-to-sequence forecasting</a><a href="#part-7">06 · Experiment setup</a><a href="#part-8">07 · Results</a><a href="#part-9">08 · Sensitivity analysis</a><a href="#part-10">09 · Technical takeaway</a></nav>
+<h1>Rideshare Demand Forecasting: Technical Walkthrough</h1>
+<p class="lead">A closer look at the graph representation of Chicago, the model architecture, the proposed variants, and the experimental results.</p>
+</section><details class="article-contents"><summary>Contents</summary><nav aria-label="Article sections" class="contents-nav"><a href="#formulation">Problem formulation</a><a href="#part-3">Graph convolution</a><a href="#part-4">Network relationships</a><a href="#part-5">Model variants</a><a href="#part-6">Sequence-to-sequence forecasting</a><a href="#part-7">Experiment setup</a><a href="#part-8">Results</a><a href="#part-9">Sensitivity analysis</a><a href="#part-10">Conclusion</a></nav></details>
 <section class="tech-section" id="formulation">
 <div class="section-head">
-<p class="eyebrow">01 · Problem formulation</p>
-<h2>The city becomes a graph, and demand becomes a sequence over that graph.</h2>
-<p>
+<h2>Problem formulation</h2>
+<p>The city becomes a graph, and demand becomes a sequence over that graph. 
           The model does not predict one citywide demand value. It predicts pickup demand for every census tract,
           at several future time steps, using the recent demand history across the whole network.
         </p>
@@ -74,9 +66,8 @@
 </section>
 <section class="tech-section" id="part-3">
 <div class="section-head">
-<p class="eyebrow">02 · Graph convolution</p>
-<h2>A node learns from more than its own demand history.</h2>
-<p>
+<h2>Graph convolution</h2>
+<p>A node learns from more than its own demand history. 
           Graph convolution lets information from one census tract be combined with information from connected tracts.
           A receptive field controls how far that information can travel before the prediction is made.
         </p>
@@ -117,9 +108,8 @@
 </section>
 <section class="tech-section" id="part-4">
 <div class="section-head">
-<p class="eyebrow">03 · Richer network information</p>
-<h2>The graph was built from more than one definition of “close.”</h2>
-<p>
+<h2>Network relationships</h2>
+<p>The graph was built from more than one definition of “close.”. 
           The project created several relationships between census tracts so the model could use both physical geography
           and socioeconomic similarity.
         </p>
@@ -151,9 +141,8 @@
 </section>
 <section class="tech-section" id="part-5">
 <div class="section-head">
-<p class="eyebrow">04 · Proposed model variants</p>
-<h2>Three extensions tested different ways of giving the model more spatial context.</h2>
-<p>
+<h2>Model variants</h2>
+<p>Three extensions tested different ways of giving the model more spatial context. 
           All three approaches extend the Dynamic Graph Convolution framework used as the starting point for the project.
         </p>
 </div>
@@ -180,9 +169,8 @@
 </section>
 <section class="tech-section" id="part-6">
 <div class="section-head">
-<p class="eyebrow">05 · Sequence-to-sequence forecasting</p>
-<h2>The graph module sits inside an encoder-decoder that turns recent history into a sequence of future predictions.</h2>
-<p>
+<h2>Sequence-to-sequence forecasting</h2>
+<p>The graph module sits inside an encoder-decoder that turns recent history into a sequence of future predictions. 
           The encoder processes the observed demand sequence and summarizes it in a context state. The decoder then starts from
           that context and generates the future demand sequence one step at a time.
         </p>
@@ -196,8 +184,7 @@
 </section>
 <section class="tech-section" id="part-7">
 <div class="section-head">
-<p class="eyebrow">06 · Experiment setup</p>
-<h2>Training and testing were separated in time.</h2>
+<h2>Experiment setup</h2>
 <p>
           The model was trained on eight months of 2021 rideshare data and evaluated on a later 45-day period in late 2022.
           Inputs were normalized, a validation split was used during training, and early stopping limited unnecessary updates.
@@ -225,9 +212,8 @@
 </section>
 <section class="tech-section" id="part-8">
 <div class="section-head">
-<p class="eyebrow">07 · Results</p>
-<h2>Deep DGC produced the lowest test error at every forecast step.</h2>
-<p>
+<h2>Results</h2>
+<p>Deep DGC produced the lowest test error at every forecast step. 
           Performance was measured with root mean squared error (RMSE). RMSE is in the same general scale as the demand values:
           <strong>lower is better</strong>. The important pattern is how each method changes as the forecast moves farther into the future.
         </p>
@@ -250,8 +236,7 @@
 </section>
 <section class="tech-section" id="part-9">
 <div class="section-head">
-<p class="eyebrow">08 · Sensitivity analysis</p>
-<h2>How dependent was Deep DGC on the chosen receptive-field size?</h2>
+<h2>Sensitivity analysis</h2>
 <p>
           The receptive field was varied from 2 to 25 and checked at early, middle, and late prediction steps.
           The goal was to see whether performance changed dramatically when the spatial reach changed.
@@ -267,24 +252,13 @@
 </section>
 <section class="tech-section" id="part-10">
 <div class="section-head">
-<p class="eyebrow">09 · Technical takeaway</p>
-<h2>The improvement came from giving the forecasting model a richer view of both space and time.</h2>
+<h2>Conclusion</h2>
 <p>
           The proposed extensions let demand information travel across multiple spatial scales, added explicit network-characteristic data,
           and increased the depth of the graph processing. In the reported experiment, the Deep DGC variant performed best across the full
           two-hour prediction horizon.
         </p>
 </div>
-<div class="contact-cta">
-<p>
-<strong>Want to go deeper into the technical details?</strong><br/>
-          If you have questions about the model, experiment, or results, feel free to reach out.
-        </p>
-<div class="hero-links">
-<a href="mailto:markherna05@gmail.com">Contact me →</a>
-<a href="index.html">← Back to project overview</a>
-<a href="../../projects.html">All projects →</a>
-</div>
-</div>
 </section>
-<footer class="site-footer" id="contact"><div><strong>Mark Hernandez</strong><p>PhD student · Computer Science</p></div><div><a href="mailto:markherna05@gmail.com">markherna05@gmail.com</a><br/><a href="https://github.com/markonbase">GitHub</a></div><p class="copyright">© <span data-year="">2026</span> Mark Hernandez</p></footer></main></div><script defer="True" src="../../assets/js/main.js"></script></body></html>
+<footer class="quiet-footer"><p>© <span data-year="">2026</span> Mark Hernandez</p></footer></main></div><script defer="True" src="../../assets/js/main.js"></script></body></html>
+

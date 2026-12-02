@@ -41,3 +41,9 @@ The ZIP contains the repository contents at its root, including `.nojekyll` and 
 - Mobile menu open/close and Escape tested in Chromium with local assets and JavaScript embedded in the test document.
 - Browser policy prevented direct file navigation, so live click-through, actual redirect execution, Safari behavior, external links, MathJax CDN and PDF opening were not verified. Local targets and anchors were checked statically. No formal accessibility audit or performance benchmark was performed.
 - The supplied refactored repository did not contain actual CV, résumé or publication files. No placeholders were created for them. Existing legacy HTML URLs remain; direct asset paths are those from the supplied refactored repository.
+
+## Polished navigation and article layout
+
+The homepage has the logo alone in the sidebar; the name and academic description appear in its main content. Other pages retain the name and role. The sidebar is the single persistent location for GitHub and email. The old #contact anchor points to those links and opens the menu on mobile. The project index links only to project overviews; the rideshare overview has a single technical walkthrough link directly below its introduction. The technical walkthrough has a collapsed Contents disclosure. The presentation has one PDF link, and the original image is embedded. Copyright is the only footer content. All previous redirect pages remain unchanged.
+
+This revision was checked at 1440, 1024, 768, 390 and 320 pixels in Chromium with local CSS, scripts and images embedded for testing (30 page renders). All 146 local references resolved; original images and PDF matched the preceding archive byte-for-byte. The mobile menu, technical contents disclosure and homepage rotation were tested. Browser policy blocked file navigation, and the external MathJax CDN was excluded from render tests; live navigation, deployment, Safari, external links and PDF viewing remain unverified.

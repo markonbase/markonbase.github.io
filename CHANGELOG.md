@@ -53,3 +53,12 @@ Validation: 171 local references checked without missing targets. Eight Chromium
 - Adopted warm paper tones, muted evergreen links, serif display typography and the original mountain logo.
 - Preserved the six main pages, existing nested URLs, seven legacy redirects, project narratives, all supplied images and the poster PDF.
 - Updated README and shared styles for the new structure. See README for validation limits.
+
+## Navigation and editorial polish
+
+- Removed the technical walkthrough from every sidebar and placed its sole entry below the rideshare introduction. Kept a contextual back link on the technical article.
+- Removed duplicate contact, project-return and poster links; kept the single PDF link, actual poster image, existing Retrosheet source and homepage View all work link.
+- Removed contents bars from both shorter project pages; made the longer technical contents collapsible.
+- Replaced repeated numbered section labels and lengthy headings with concise headings, carrying substantive statements into prose. Removed redundant rhetorical subtitles, the baseball illustrative (non-measured) hero bar, sidebar discipline list and repeated footer biography. Homepage branding is logo-only.
+- Reduced article spacing, added consistent copyright footers and a favicon using the existing logo; preserved figures, math, data, original assets and legacy page redirects.
+- Validated 146 local references and 30 embedded Chromium page renders at five widths, mobile navigation, contents disclosure and all three homepage rotation options. Live click-through and external resources not tested.
