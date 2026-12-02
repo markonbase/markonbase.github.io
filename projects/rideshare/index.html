@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Rideshare Demand Forecasting — Mark Hernandez</title><link href="../../assets/css/rideshare.css" rel="stylesheet"/><link href="../../assets/css/prototype.css" rel="stylesheet"/><link href="../../assets/css/main.css" rel="stylesheet"/></head><body class="hybrid page-rideshare"><a class="skip" href="#content">Skip to content</a><div class="shell"><aside class="site-header" id="sidebar"><a class="brand" href="../../index.html"><img alt="" height="36" src="../../assets/images/branding/logo.png" width="55"/><span>Mark<br/> Hernandez</span></a><p class="sidebar-role">PhD student<br/>Computer Science</p><button aria-controls="nav-panel" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button><div id="nav-panel"><nav aria-label="Main navigation"><div class="nav-section"><a href="../../index.html">Home</a><a href="../../projects.html">Research &amp; projects</a><a href="../../presentations.html">Presentations</a><a href="../../index.html#contact">Contact</a></div><div class="nav-section"><p class="nav-group">Project index</p><a aria-current="page" href="index.html">Rideshare forecasting</a><a href="technical.html">Technical walkthrough</a><a href="../baseball/index.html">Baseball win probability</a></div></nav><div class="sidebar-links"><a href="https://github.com/markonbase">GitHub ↗</a><a href="mailto:markherna05@gmail.com">Email ↗</a></div></div><p class="sidebar-foot">Transportation<br/>Mathematics<br/>Computing</p></aside><main class="content" id="content">
+<a class="back-link" href="../../projects.html">← Back to Projects</a>
+<section aria-labelledby="project-title" class="case-section surface story-hero" id="part-1">
+<div aria-label="Project categories" class="story-meta">Transportation · Rideshare · Chicago</div>
+<div class="story-hero-grid">
+<div>
+<h1 id="project-title">Rideshare Demand Forecasting</h1><p class="project-question">Where will people need rides next?</p>
+<p class="hero-lead">
+            I explored whether recent pickup activity and information about different parts of Chicago
+            could help forecast rideshare demand up to two hours into the future.
+          </p>
+</div>
+<div class="story-hero-visual">
+<img alt="Chicago rideshare demand visualization" class="story-hero-image" decoding="async" loading="lazy" src="../../assets/images/rideshare/rideshare-hero.png"/>
+<p class="story-caption">A citywide view of changing rideshare demand.</p>
+<div aria-label="Project at a glance" class="story-metrics hero-metrics">
+<div class="story-metric"><strong>774</strong><span>Chicago areas</span></div>
+<div class="story-metric"><strong>15 min</strong><span>Per demand snapshot</span></div>
+<div class="story-metric"><strong>2 hours</strong><span>Forecast horizon</span></div>
+</div>
+</div>
+</div>
+</section><nav aria-label="On this page" class="contents-nav"><span>On this page</span><a href="#part-2">01 · Why it matters</a><a href="#part-3">02 · How it worked</a><a href="#part-4">03 · The data</a><a href="#part-5">04 · What I found</a><a href="#part-6">05 · Looking back</a><a href="#part-7">Project resources</a></nav>
+<section aria-labelledby="rideshare-problem" class="case-section" id="part-2">
+<div class="story-section-head">
+<p class="story-kicker">01 · Why it matters</p>
+<h2 id="rideshare-problem">Demand moves around a city throughout the day.</h2>
+<p>
+          A busy area now may be quiet an hour later. Knowing where demand is likely to move gives
+          rideshare operators more time to position vehicles and can reduce unnecessary waiting and idling.
+        </p>
+</div>
+<div aria-label="Rideshare forecasting idea" class="story-process">
+<div class="story-step">
+<strong>See what is happening now</strong>
+<span>Recent pickup activity</span>
+</div>
+<div aria-hidden="true" class="story-arrow">→</div>
+<div class="story-step">
+<strong>Understand the city around it</strong>
+<span>Nearby and similar areas</span>
+</div>
+<div aria-hidden="true" class="story-arrow">→</div>
+<div class="story-step">
+<strong>Estimate what happens next</strong>
+<span>Future pickup demand</span>
+</div>
+</div>
+</section>
+<section aria-labelledby="rideshare-how" class="case-section" id="part-3">
+<div class="story-section-head">
+<p class="story-kicker">02 · How it worked</p>
+<h2 id="rideshare-how">Instead of treating Chicago as one number, I looked at the city area by area.</h2>
+<p>
+          Each census tract represented one part of Chicago. The project used recent pickup activity
+          together with a small amount of context about how those areas relate to one another.
+        </p>
+</div>
+<div class="story-two-col">
+<div>
+<div class="story-image-frame">
+<img alt="Map of Chicago census tracts used in the project" decoding="async" loading="lazy" src="../../assets/images/rideshare/chicago-census-tracts.png"/>
+</div>
+<p class="story-caption">774 Chicago census tracts were included in the study.</p>
+</div>
+<div>
+<ul aria-label="City information used" class="story-list">
+<li><strong>Nearby areas</strong><span>Which parts of the city directly border one another.</span></li>
+<li><strong>Distance</strong><span>How far apart different parts of Chicago are.</span></li>
+<li><strong>Similar communities</strong><span>Population, housing density, and household income provided additional context.</span></li>
+</ul>
+<div class="story-time">
+<div class="story-time-labels">
+<span>2.5 hours of recent demand</span>
+<span>2 hours predicted</span>
+</div>
+<div aria-hidden="true" class="story-time-track">
+<div class="story-time-past"></div>
+<div class="story-time-future"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="rideshare-data" class="case-section" id="part-4">
+<div class="story-section-head">
+<p class="story-kicker">03 · The data</p>
+<h2 id="rideshare-data">Real rideshare trips became a timeline of pickup activity across Chicago.</h2>
+<p>
+          Trip records came from the Chicago Data Portal and were grouped by area and 15-minute interval.
+          Public Census data provided the additional information describing different parts of the city.
+        </p>
+</div>
+<div class="story-metrics">
+<div class="story-metric"><strong>23,232</strong><span>training snapshots</span></div>
+<div class="story-metric"><strong>8 months</strong><span>training period</span></div>
+<div class="story-metric"><strong>45 days</strong><span>separate test period</span></div>
+</div>
+</section>
+<section aria-labelledby="rideshare-result" class="case-section" id="part-5">
+<div class="story-section-head">
+<p class="story-kicker">04 · What I found</p>
+<h2 id="rideshare-result">Adding more context about the city helped the longer-range forecasts hold up better.</h2>
+<p>
+          I compared several versions of the forecasting approach on a separate period of Chicago rideshare data.
+          The strongest version performed best at each future checkpoint in the two-hour forecast.
+        </p>
+</div>
+<div class="story-result">
+<div class="story-result-number">
+<strong>8 / 8</strong>
+<span>future checkpoints</span>
+</div>
+<div class="story-result-copy">
+<p><strong>The strongest approach had the lowest prediction error at every checkpoint.</strong></p>
+<p class="story-muted">
+            The most noticeable benefit was farther into the future, where several comparison methods became less reliable more quickly.
+          </p>
+</div>
+</div>
+</section>
+<section aria-labelledby="rideshare-reflection" class="case-section" id="part-6">
+<div class="story-section-head">
+<p class="story-kicker">05 · Looking back</p>
+<h2 id="rideshare-reflection">The main lesson was simple: places in a city do not behave independently.</h2>
+<p>
+          Looking beyond one location's recent history gave the forecasting system a better picture of what was happening across Chicago.
+          If I continued the project, I would focus on extending the dataset and testing the idea at larger scales.
+        </p>
+</div>
+<div class="story-future">
+<div class="story-future-row"><strong>More history</strong><span>Train on a longer period of rideshare activity.</span></div>
+<div class="story-future-row"><strong>More city context</strong><span>Explore other characteristics that may help explain changing demand.</span></div>
+<div class="story-future-row"><strong>Real-world use</strong><span>Study how forecasts could support vehicle positioning and planning.</span></div>
+</div>
+</section>
+<section aria-labelledby="rideshare-resources" class="case-section" id="part-7">
+<div class="story-section-head">
+<p class="story-kicker">Project resources</p>
+<h2 id="rideshare-resources">Want the technical version?</h2>
+<p>
+          This page focuses on the idea and what I learned. The technical walkthrough explains the graph representation, model design, experiment setup, and results in more detail.
+        </p>
+</div>
+<div class="story-links">
+<a href="technical.html">Open the technical walkthrough →</a>
+<a href="../../projects.html">Back to all projects →</a>
+</div>
+</section>
+<footer class="site-footer" id="contact"><div><strong>Mark Hernandez</strong><p>PhD student · Computer Science</p></div><div><a href="mailto:markherna05@gmail.com">markherna05@gmail.com</a><br/><a href="https://github.com/markonbase">GitHub</a></div><p class="copyright">© <span data-year="">2026</span> Mark Hernandez</p></footer></main></div><script defer="True" src="../../assets/js/main.js"></script></body></html>

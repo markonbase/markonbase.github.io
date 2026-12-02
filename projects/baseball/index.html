@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Baseball Win Probability — Mark Hernandez</title><link href="../../assets/css/baseball.css" rel="stylesheet"/><link href="../../assets/css/prototype.css" rel="stylesheet"/><link href="../../assets/css/main.css" rel="stylesheet"/></head><body class="hybrid page-baseball"><a class="skip" href="#content">Skip to content</a><div class="shell"><aside class="site-header" id="sidebar"><a class="brand" href="../../index.html"><img alt="" height="36" src="../../assets/images/branding/logo.png" width="55"/><span>Mark<br/> Hernandez</span></a><p class="sidebar-role">PhD student<br/>Computer Science</p><button aria-controls="nav-panel" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button><div id="nav-panel"><nav aria-label="Main navigation"><div class="nav-section"><a href="../../index.html">Home</a><a href="../../projects.html">Research &amp; projects</a><a href="../../presentations.html">Presentations</a><a href="../../index.html#contact">Contact</a></div><div class="nav-section"><p class="nav-group">Project index</p><a href="../rideshare/index.html">Rideshare forecasting</a><a href="../rideshare/technical.html">Technical walkthrough</a><a aria-current="page" href="index.html">Baseball win probability</a></div></nav><div class="sidebar-links"><a href="https://github.com/markonbase">GitHub ↗</a><a href="mailto:markherna05@gmail.com">Email ↗</a></div></div><p class="sidebar-foot">Transportation<br/>Mathematics<br/>Computing</p></aside><main class="content" id="content">
+<a class="back-link" href="../../projects.html">← Back to Projects</a>
+<section aria-labelledby="project-title" class="case-section surface story-hero" id="part-1">
+<div aria-label="Project categories" class="story-meta">Personal Project · Baseball · Machine Learning</div>
+<div class="story-hero-grid">
+<div>
+<h1 id="project-title">Baseball Win Probability</h1><p class="project-question">Could I build my own version of a live win-probability bar?</p>
+<p class="hero-lead">
+            This was an early machine-learning project built around something I already enjoyed:
+            baseball. I used historical game data to see whether a model could estimate a team's
+            chance of winning as the game changed.
+          </p>
+</div>
+<div class="story-hero-visual">
+<div aria-label="Conceptual win probability display" class="story-prob">
+<div class="story-prob-top">Win probability</div>
+<div class="story-prob-bar">
+<div class="story-prob-side lad"><span>TEAM</span><span>64%</span></div>
+<div class="story-prob-side opp"><span>36%</span><span>OPP</span></div>
+</div>
+</div>
+<p class="story-caption">Illustrative probability bar (not a measured result).</p>
+</div>
+</div>
+</section><nav aria-label="On this page" class="contents-nav"><span>On this page</span><a href="#part-2">01 · The idea</a><a href="#part-3">02 · How it worked</a><a href="#part-4">03 · The most interesting test</a><a href="#part-5">04 · Result</a><a href="#part-6">05 · Looking back</a><a href="#part-7">Project resources</a></nav>
+<section aria-labelledby="baseball-inspiration" class="case-section" id="part-2">
+<div class="story-section-head">
+<p class="story-kicker">01 · The idea</p>
+<h2 id="baseball-inspiration">The project started with a graphic I kept seeing during baseball broadcasts.</h2>
+</div>
+<div class="story-inspiration">
+<div>
+<div class="story-broadcast">
+<img alt="Broadcast win probability graphic that inspired the project" decoding="async" loading="lazy" src="../../assets/images/baseball/espn_winprob.png"/>
+</div>
+<p class="story-caption">A broadcast-style win probability display that inspired the project.</p>
+</div>
+<div>
+<p class="story-copy">
+            I wanted to understand how a simplified version could be built from historical baseball data.
+            The goal was a general method, but I used the Dodgers as the main proof of concept because
+            they are my favorite team and kept the first version manageable.
+          </p>
+</div>
+</div>
+</section>
+<section aria-labelledby="baseball-how" class="case-section" id="part-3">
+<div class="story-section-head">
+<p class="story-kicker">02 · How it worked</p>
+<h2 id="baseball-how">Turn a game into a snapshot, then ask: which team is more likely to win?</h2>
+<p>
+          I manually collected historical game records from Retrosheet and reorganized them into a consistent
+          view of the team, opponent, current score, and game situation.
+        </p>
+</div>
+<div aria-label="Baseball win probability process" class="story-process">
+<div class="story-step">
+<strong>Game situation</strong>
+<span>Score, home/away, time in the game</span>
+</div>
+<div aria-hidden="true" class="story-arrow">→</div>
+<div class="story-step">
+<strong>Team performance</strong>
+<span>Hits, walks, home runs, pitching, defense</span>
+</div>
+<div aria-hidden="true" class="story-arrow">→</div>
+<div class="story-step">
+<strong>Win estimate</strong>
+<span>Probability for each team</span>
+</div>
+</div>
+<ul aria-label="Project data summary" class="story-list">
+<li><strong>Source</strong><span>Historical game records from Retrosheet, collected manually.</span></li>
+<li><strong>Game context</strong><span>Score, home/away, day/night, game duration, and extra innings.</span></li>
+<li><strong>Performance</strong><span>Offense, pitching, and defensive statistics for both teams.</span></li>
+</ul>
+</section>
+<section aria-labelledby="baseball-tests" class="case-section" id="part-4">
+<div class="story-section-head">
+<p class="story-kicker">03 · The most interesting test</p>
+<h2 id="baseball-tests">I stopped two real games at the 4th, 6th, and 8th innings and watched the prediction change.</h2>
+<p>
+          This was the closest part of the project to the original live-broadcast idea.
+        </p>
+</div>
+<div class="story-games">
+<article class="story-game">
+<p class="story-game-date">September 9, 2023</p>
+<h3>Nationals vs. Dodgers</h3>
+<div class="story-checkpoints">
+<div class="story-checkpoint">
+<div class="story-check-label"><strong>End 4th</strong><span>LAD 66%</span></div>
+<div aria-label="Nationals 34 percent, Dodgers 66 percent" class="story-mini-bar" style="--opp:34%;">
+<span>WSH 34%</span><span>LAD 66%</span>
+</div>
+</div>
+<div class="story-checkpoint">
+<div class="story-check-label"><strong>End 6th</strong><span>LAD 19%</span></div>
+<div aria-label="Nationals 81 percent, Dodgers 19 percent" class="story-mini-bar" style="--opp:81%;">
+<span>WSH 81%</span><span>LAD 19%</span>
+</div>
+</div>
+<div class="story-checkpoint">
+<div class="story-check-label"><strong>End 8th</strong><span>LAD 17%</span></div>
+<div aria-label="Nationals 83 percent, Dodgers 17 percent" class="story-mini-bar" style="--opp:83%;">
+<span>WSH 83%</span><span>LAD 17%</span>
+</div>
+</div>
+</div>
+</article>
+<article class="story-game">
+<p class="story-game-date">October 1, 2023</p>
+<h3>Giants vs. Dodgers</h3>
+<div class="story-checkpoints">
+<div class="story-checkpoint">
+<div class="story-check-label"><strong>End 4th</strong><span>LAD 32%</span></div>
+<div aria-label="Giants 68 percent, Dodgers 32 percent" class="story-mini-bar" style="--opp:68%;">
+<span>SF 68%</span><span>LAD 32%</span>
+</div>
+</div>
+<div class="story-checkpoint">
+<div class="story-check-label"><strong>End 6th</strong><span>LAD 77%</span></div>
+<div aria-label="Giants 23 percent, Dodgers 77 percent" class="story-mini-bar" style="--opp:23%;">
+<span>SF 23%</span><span>LAD 77%</span>
+</div>
+</div>
+<div class="story-checkpoint">
+<div class="story-check-label"><strong>End 8th</strong><span>LAD 80%</span></div>
+<div aria-label="Giants 20 percent, Dodgers 80 percent" class="story-mini-bar" style="--opp:20%;">
+<span>SF 20%</span><span>LAD 80%</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="baseball-result" class="case-section" id="part-5">
+<div class="story-section-head">
+<p class="story-kicker">04 · Result</p>
+<h2 id="baseball-result">For a small early experiment, the final result was encouraging.</h2>
+</div>
+<div class="story-result">
+<div class="story-result-number">
+<strong>91.9%</strong>
+<span>held-out winner classification accuracy</span>
+</div>
+<div class="story-result-copy">
+<p>
+            The final saved experiment correctly classified the eventual winner in about 91.9% of the held-out games.
+          </p>
+<p class="story-muted">
+            This number describes winner classification, not whether every displayed probability was perfectly calibrated.
+          </p>
+</div>
+</div>
+</section>
+<section aria-labelledby="baseball-reflection" class="case-section" id="part-6">
+<div class="story-section-head">
+<p class="story-kicker">05 · Looking back</p>
+<h2 id="baseball-reflection">It was a baseball passion project that became an early lesson in building an ML project end to end.</h2>
+<p>
+          I had to collect and clean real data, decide which information mattered, train a model,
+          and then figure out how to test the idea on partial game states rather than only completed games.
+        </p>
+</div>
+<div class="story-future">
+<div class="story-future-row"><strong>Better probability testing</strong><span>Check whether a reported 70% chance really behaves like 70% over many games.</span></div>
+<div class="story-future-row"><strong>Future-season testing</strong><span>Train on earlier seasons and evaluate on later seasons.</span></div>
+<div class="story-future-row"><strong>Live updates</strong><span>Automate game-state updates for a true real-time version.</span></div>
+</div>
+</section>
+<section aria-labelledby="baseball-resources" class="case-section" id="part-7">
+<div class="story-section-head">
+<p class="story-kicker">Project resources</p>
+<h2 id="baseball-resources">Data &amp; code</h2>
+<p>
+          Historical game data came from Retrosheet. My public work and other projects are available on GitHub.
+        </p>
+</div>
+<div class="story-links">
+<a href="https://www.retrosheet.org/" rel="noopener" target="_blank">Retrosheet →</a>
+<a href="https://github.com/markonbase" rel="noopener" target="_blank">GitHub →</a>
+<a href="../../projects.html">Back to all projects →</a>
+</div>
+</section>
+<footer class="site-footer" id="contact"><div><strong>Mark Hernandez</strong><p>PhD student · Computer Science</p></div><div><a href="mailto:markherna05@gmail.com">markherna05@gmail.com</a><br/><a href="https://github.com/markonbase">GitHub</a></div><p class="copyright">© <span data-year="">2026</span> Mark Hernandez</p></footer></main></div><script defer="True" src="../../assets/js/main.js"></script></body></html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Technical Walkthrough — Mark Hernandez</title><link href="../../assets/css/rideshare-technical.css" rel="stylesheet"/><link href="../../assets/css/prototype.css" rel="stylesheet"/><link href="../../assets/css/main.css" rel="stylesheet"/><script src="../../assets/js/mathjax-config.js"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head><body class="hybrid page-technical"><a class="skip" href="#content">Skip to content</a><div class="shell"><aside class="site-header" id="sidebar"><a class="brand" href="../../index.html"><img alt="" height="36" src="../../assets/images/branding/logo.png" width="55"/><span>Mark<br/> Hernandez</span></a><p class="sidebar-role">PhD student<br/>Computer Science</p><button aria-controls="nav-panel" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button><div id="nav-panel"><nav aria-label="Main navigation"><div class="nav-section"><a href="../../index.html">Home</a><a href="../../projects.html">Research &amp; projects</a><a href="../../presentations.html">Presentations</a><a href="../../index.html#contact">Contact</a></div><div class="nav-section"><p class="nav-group">Project index</p><a href="index.html">Rideshare forecasting</a><a aria-current="page" href="technical.html">Technical walkthrough</a><a href="../baseball/index.html">Baseball win probability</a></div></nav><div class="sidebar-links"><a href="https://github.com/markonbase">GitHub ↗</a><a href="mailto:markherna05@gmail.com">Email ↗</a></div></div><p class="sidebar-foot">Transportation<br/>Mathematics<br/>Computing</p></aside><main class="content" id="content">
+<a class="back-link" href="index.html">← Back to project overview</a>
+<section class="tech-section hero" id="part-1">
+<p class="eyebrow">Technical Walkthrough</p>
+<h1>How the rideshare forecasting model was built.</h1>
+<p class="lead">
+        This page goes one level deeper than the project overview: how Chicago was represented as a graph,
+        how information moved through the model, which variants were tested, and how the final approach was evaluated.
+      </p>
+<div class="hero-links">
+<a href="#formulation">Start with the formulation ↓</a>
+</div>
+</section><nav aria-label="On this page" class="contents-nav"><span>On this page</span><a href="#formulation">01 · Problem formulation</a><a href="#part-3">02 · Graph convolution</a><a href="#part-4">03 · Richer network information</a><a href="#part-5">04 · Proposed model variants</a><a href="#part-6">05 · Sequence-to-sequence forecasting</a><a href="#part-7">06 · Experiment setup</a><a href="#part-8">07 · Results</a><a href="#part-9">08 · Sensitivity analysis</a><a href="#part-10">09 · Technical takeaway</a></nav>
+<section class="tech-section" id="formulation">
+<div class="section-head">
+<p class="eyebrow">01 · Problem formulation</p>
+<h2>The city becomes a graph, and demand becomes a sequence over that graph.</h2>
+<p>
+          The model does not predict one citywide demand value. It predicts pickup demand for every census tract,
+          at several future time steps, using the recent demand history across the whole network.
+        </p>
+</div>
+<div class="formal-grid">
+<div>
+<p class="plain">
+            The transportation network is represented as <strong>G = (V, E, A)</strong>. Each node is a Chicago census tract,
+            the edges describe relationships between tracts, and the adjacency representation <strong>A</strong> tells the model
+            how information can move through the network.
+          </p>
+<div aria-label="Spatiotemporal graph formulation" class="math-block">
+            \[
+              \mathcal{G}\!\left(
+                V_n,\,
+                \mathcal{E},\,
+                A_{N \times N};
+                X_{T \times N \times C}
+              \right)
+            \]
+            <p class="math-caption">Equation 1 · Spatiotemporal graph representation</p>
+</div>
+<p class="math-explain">
+            \(V_n\) is the set of census-tract nodes, \(\mathcal{E}\) represents their connections,
+            \(A\) describes the graph structure, and \(X\) stores demand over time.
+          </p>
+<div aria-label="Sequence to sequence forecasting formulation" class="math-block">
+            \[
+              \widehat{X}^{\,pred}_{p \times N \times C}
+              =
+              \underset{X^{real}_{p \times N \times C}}{\operatorname{argmax}}\;
+              \Pr\!\left(
+                X^{real}_{p \times N \times C}
+                \mid
+                X^{obs}_{m \times N \times C};
+                \mathcal{G}
+              \right)
+            \]
+            <p class="math-caption">Equation 2 · Sequence-to-sequence prediction task</p>
+</div>
+<p class="math-explain">
+            The input contains \(m\) observed time steps and the output contains \(p\) future time steps.
+            In this experiment, \(m=10\), \(p=8\), and \(C=1\) because only pickup demand was modeled.
+          </p>
+</div>
+<div aria-label="Technical notation" class="symbol-list">
+<div class="symbol-row"><code>N</code><span>774 census-tract nodes</span></div>
+<div class="symbol-row"><code>C</code><span>1 demand variable: pickups</span></div>
+<div class="symbol-row"><code>m</code><span>10 observed time steps</span></div>
+<div class="symbol-row"><code>p</code><span>8 future prediction steps</span></div>
+<div class="symbol-row"><code>Δt</code><span>15 minutes per time step</span></div>
+</div>
+</div>
+</section>
+<section class="tech-section" id="part-3">
+<div class="section-head">
+<p class="eyebrow">02 · Graph convolution</p>
+<h2>A node learns from more than its own demand history.</h2>
+<p>
+          Graph convolution lets information from one census tract be combined with information from connected tracts.
+          A receptive field controls how far that information can travel before the prediction is made.
+        </p>
+</div>
+<div class="split">
+<div>
+<p class="plain">
+            A <strong>1-hop</strong> receptive field reaches directly connected areas. A <strong>2-hop</strong> field reaches areas
+            connected through one intermediate node. Increasing <em>k</em> lets the model aggregate information from progressively
+            farther parts of the network.
+          </p>
+<div aria-label="Graph convolutional layer equation" class="math-block">
+            \[
+              H^{(l+1)}
+              =
+              \sigma\!\left(
+                \widetilde{D}^{-\frac{1}{2}}
+                \widetilde{A}
+                \widetilde{D}^{-\frac{1}{2}}
+                H^{(l)}
+                W^{(l)}
+              \right)
+            \]
+            <p class="math-caption">Equation 3 · Graph convolutional layer</p>
+</div>
+<p class="math-explain">
+            The normalized graph term
+            \(\widetilde{D}^{-\frac{1}{2}}\widetilde{A}\widetilde{D}^{-\frac{1}{2}}\)
+            gathers information from connected nodes. \(H^{(l)}\) is the current node representation,
+            \(W^{(l)}\) contains learned weights, and \(\sigma\) applies the layer's activation.
+          </p>
+</div>
+<div class="figure">
+<img alt="Illustration of one-hop, two-hop, and farther graph neighborhoods around a central node" decoding="async" loading="lazy" src="../../assets/images/rideshare/rideshare-tech-k-hop.png"/>
+<p class="caption">Receptive-field illustration from the report. Different colors show progressively farther graph neighborhoods around node A.</p>
+</div>
+</div>
+</section>
+<section class="tech-section" id="part-4">
+<div class="section-head">
+<p class="eyebrow">03 · Richer network information</p>
+<h2>The graph was built from more than one definition of “close.”</h2>
+<p>
+          The project created several relationships between census tracts so the model could use both physical geography
+          and socioeconomic similarity.
+        </p>
+</div>
+<ul class="tech-list">
+<li><strong>Neighbor matrix</strong><span>Binary connection: whether two census tracts directly share a boundary.</span></li>
+<li><strong>Distance matrix</strong><span>Centroid-to-centroid geographic distance between census tracts.</span></li>
+<li><strong>Socioeconomic matrix</strong><span>Similarity based on average housing income, housing density, and population density using Pearson correlation.</span></li>
+</ul>
+<div aria-label="Neighbor adjacency matrix definition" class="math-block">
+        \[
+          A_{ij}
+          =
+          \begin{cases}
+            1, &amp; \text{if census tract } j \text{ is a neighbor of } i,\\
+            0, &amp; \text{otherwise.}
+          \end{cases}
+        \]
+        <p class="math-caption">Equation 4 · Direct-neighbor adjacency matrix</p>
+</div>
+<p class="math-explain">
+        This is the simplest of the three network relationships: two tracts are connected with a value of 1
+        when they directly share a boundary, and 0 otherwise.
+      </p>
+<p class="result-note">
+<strong>Network topology aggregator:</strong> the proposed model uses the network-characteristic data to form a compact
+        graph representation that can be supplied alongside current demand.
+      </p>
+</section>
+<section class="tech-section" id="part-5">
+<div class="section-head">
+<p class="eyebrow">04 · Proposed model variants</p>
+<h2>Three extensions tested different ways of giving the model more spatial context.</h2>
+<p>
+          All three approaches extend the Dynamic Graph Convolution framework used as the starting point for the project.
+        </p>
+</div>
+<div class="variants">
+<div class="variant">
+<div class="variant-name">Multi-scale DGC</div>
+<p>Uses multiple network resolutions so the model can aggregate demand patterns across different spatial reaches.</p>
+</div>
+<div class="variant">
+<div class="variant-name">Multi-scale / horizon DGC</div>
+<p>Adds the second receptive-field pathway together with the network topology aggregator.</p>
+</div>
+<div class="variant best">
+<div class="variant-name">Deep DGC</div>
+<p>Adds another graph-convolution layer and the network topology aggregator to extract richer spatiotemporal features.</p>
+</div>
+</div>
+<div class="figure small">
+<img alt="Technical diagram of the modified dynamic graph convolution module" decoding="async" loading="lazy" src="../../assets/images/rideshare/rideshare-tech-dgc-module.png"/>
+<p class="caption">
+          The modified DGC module combines current demand, the previous hidden state, and the network representation before passing information onward.
+        </p>
+</div>
+</section>
+<section class="tech-section" id="part-6">
+<div class="section-head">
+<p class="eyebrow">05 · Sequence-to-sequence forecasting</p>
+<h2>The graph module sits inside an encoder-decoder that turns recent history into a sequence of future predictions.</h2>
+<p>
+          The encoder processes the observed demand sequence and summarizes it in a context state. The decoder then starts from
+          that context and generates the future demand sequence one step at a time.
+        </p>
+</div>
+<div class="figure">
+<img alt="RNN encoder-decoder diagram used for multistep rideshare demand forecasting" decoding="async" loading="lazy" src="../../assets/images/rideshare/rideshare-tech-encoder-decoder.png"/>
+<p class="caption">
+          Encoder-decoder architecture from the report: 10 observed time steps are summarized, then the decoder generates 8 future demand estimates.
+        </p>
+</div>
+</section>
+<section class="tech-section" id="part-7">
+<div class="section-head">
+<p class="eyebrow">06 · Experiment setup</p>
+<h2>Training and testing were separated in time.</h2>
+<p>
+          The model was trained on eight months of 2021 rideshare data and evaluated on a later 45-day period in late 2022.
+          Inputs were normalized, a validation split was used during training, and early stopping limited unnecessary updates.
+        </p>
+</div>
+<div class="metric-row">
+<div class="metric"><strong>23,232</strong><span>training samples</span></div>
+<div class="metric"><strong>774</strong><span>nodes</span></div>
+<div class="metric"><strong>10 → 8</strong><span>observed → predicted steps</span></div>
+<div class="metric"><strong>20%</strong><span>validation split</span></div>
+</div>
+<table aria-label="Experiment hyperparameters" class="setup-table">
+<tbody>
+<tr><th>Framework</th><td>TensorFlow / Python</td></tr>
+<tr><th>Optimizer</th><td>Adam</td></tr>
+<tr><th>Learning rate</th><td>0.005</td></tr>
+<tr><th>Decay rate</th><td>0.001</td></tr>
+<tr><th>Batch size</th><td>32</td></tr>
+<tr><th>Maximum epochs</th><td>128</td></tr>
+<tr><th>Early-stopping patience</th><td>5 epochs</td></tr>
+<tr><th>Receptive field k₁</th><td>2</td></tr>
+<tr><th>Second receptive field k₂</th><td>9 for variants using the second field</td></tr>
+</tbody>
+</table>
+</section>
+<section class="tech-section" id="part-8">
+<div class="section-head">
+<p class="eyebrow">07 · Results</p>
+<h2>Deep DGC produced the lowest test error at every forecast step.</h2>
+<p>
+          Performance was measured with root mean squared error (RMSE). RMSE is in the same general scale as the demand values:
+          <strong>lower is better</strong>. The important pattern is how each method changes as the forecast moves farther into the future.
+        </p>
+</div>
+<div class="figure">
+<img alt="Line plot comparing RMSE across eight prediction steps for the proposed and benchmark models" decoding="async" loading="lazy" src="../../assets/images/rideshare/rideshare-tech-loss-by-model.png"/>
+<p class="caption">
+          Test error across the eight prediction steps. Deep DGC remains below the other proposed and benchmark approaches throughout the forecast.
+        </p>
+</div>
+<div class="metric-row">
+<div class="metric"><strong>1.60</strong><span>Deep DGC RMSE at step 1</span></div>
+<div class="metric"><strong>2.72</strong><span>Deep DGC RMSE at step 8</span></div>
+<div class="metric"><strong>8 / 8</strong><span>steps with lowest reported error</span></div>
+</div>
+<p class="result-note">
+<strong>Long-horizon behavior:</strong> after roughly the fourth prediction step, several benchmark methods degrade more sharply,
+        while the three proposed methods remain comparatively consistent.
+      </p>
+</section>
+<section class="tech-section" id="part-9">
+<div class="section-head">
+<p class="eyebrow">08 · Sensitivity analysis</p>
+<h2>How dependent was Deep DGC on the chosen receptive-field size?</h2>
+<p>
+          The receptive field was varied from 2 to 25 and checked at early, middle, and late prediction steps.
+          The goal was to see whether performance changed dramatically when the spatial reach changed.
+        </p>
+</div>
+<div class="figure">
+<img alt="Sensitivity plot showing prediction error across receptive-field sizes" decoding="async" loading="lazy" src="../../assets/images/rideshare/rideshare-tech-receptive-field.png"/>
+<p class="caption">
+          Sensitivity analysis from the report. The similar overall effect across different prediction steps was interpreted as evidence
+          that the model remained relatively stable across short- and long-term forecasting.
+        </p>
+</div>
+</section>
+<section class="tech-section" id="part-10">
+<div class="section-head">
+<p class="eyebrow">09 · Technical takeaway</p>
+<h2>The improvement came from giving the forecasting model a richer view of both space and time.</h2>
+<p>
+          The proposed extensions let demand information travel across multiple spatial scales, added explicit network-characteristic data,
+          and increased the depth of the graph processing. In the reported experiment, the Deep DGC variant performed best across the full
+          two-hour prediction horizon.
+        </p>
+</div>
+<div class="contact-cta">
+<p>
+<strong>Want to go deeper into the technical details?</strong><br/>
+          If you have questions about the model, experiment, or results, feel free to reach out.
+        </p>
+<div class="hero-links">
+<a href="mailto:markherna05@gmail.com">Contact me →</a>
+<a href="index.html">← Back to project overview</a>
+<a href="../../projects.html">All projects →</a>
+</div>
+</div>
+</section>
+<footer class="site-footer" id="contact"><div><strong>Mark Hernandez</strong><p>PhD student · Computer Science</p></div><div><a href="mailto:markherna05@gmail.com">markherna05@gmail.com</a><br/><a href="https://github.com/markonbase">GitHub</a></div><p class="copyright">© <span data-year="">2026</span> Mark Hernandez</p></footer></main></div><script defer="True" src="../../assets/js/main.js"></script></body></html>
